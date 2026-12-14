@@ -171,7 +171,7 @@ while True:
 
                 full_house = [playing_cards.count(
                     i) > 1 for i in playing_cards]
-                if sum(full_house) >= 5:
+                if sum(full_house) == 5:
                     if winners.get(person) == None or winners[person] > 3:
                         winners[person] = 3
 
