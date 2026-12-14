@@ -1,4 +1,4 @@
-import random #choice, shuffle
+from random import choice, shuffle
 card_values = [2, 3, 4, 5, 6, 7, 8, 9, 10, "J", "Q", "K", "A"]
 card_suits = ["Diamonds", "Hearts", "Spades", "Clubs"]
 hands = {1: "straight flush",  2: "four of a kind",
@@ -10,14 +10,14 @@ folded_players = []
 wins = 0
 total_games = 0
 
-def show_results(no_games: int, wins: int) -> str:
+def show_results(num_games: int, wins: int) -> str:
   """Show the game stats from the player's games"""
-  if total_games == 0:
+  if num_games == 0:
       print("No games have been played")
   else:
       print(f"Total number of wins: {wins}")
-      print(f"Total games played: {total_games}")
-      print(f"Win percentage: {round(100 * wins/total_games, 2)}%")
+      print(f"Total games played: {num_games}")
+      print(f"Win percentage: {round(100 * wins/num_games, 2)}%")
 
 def generate_cards() -> list[tuple]:
   """Generates a deck of shuffled cards"""
@@ -31,18 +31,18 @@ def reset_game() -> tuple:
     """Resets the pot, deck, players' cards and money"""
     players = [{"player1": {"money": 100, "cards": []}}, {"player2": {"money": 100, "cards": []}}, {"player3": {"money": 100, "cards": []}},
                    {"user": {"money": 100, "cards": []}}]
-    random.shuffle(players)
+    shuffle(players)
     return players, 0, []
   
 
 def draw_card(deck: list[tuple],full_deck: list[tuple]) -> list[tuple]:
   """Adds a card to the board/ a player's individual cards"""
-  card = random.choice(full_deck)
+  card = choice(full_deck)
   deck.append(card)
   full_deck.remove(card)
   return deck, full_deck
 
-def call_bet(player: dict[dict], pot: int,bet: int) -> tuple:
+def call_bet(player: dict[dict], pot: int, bet: int) -> tuple:
   """Player matches the last bet given in the game"""
   if bet > player['money']:
     player['money'] = 0
@@ -54,7 +54,7 @@ def call_bet(player: dict[dict], pot: int,bet: int) -> tuple:
 
 def raise_bet(player: dict[dict], pot: int, bet: int,user=False) -> tuple:
   """Player raises the last bet given in the game """
-  player, pot = call_bet(player, bet, pot)
+  player, pot = call_bet(player, pot, bet)
   if user:
     increase = int(input('How much would you like to raise by?'))
     if increase > player['money']:
@@ -150,7 +150,7 @@ while True:
                         last_bet = 5
                         continue
                     elif name != "user":
-                        action = random.choice(pos_actions)
+                        action = choice(pos_actions)
                         if action == "raise":
                            player, pot, last_bet = raise_bet(player,pot,last_bet)
                         elif action == "call":
