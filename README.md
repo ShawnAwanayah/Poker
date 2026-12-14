@@ -1,4 +1,4 @@
-Program to simulate a game of poker.
+Poker.
 
 
 Everytime a new game runs, the program will ask you if you want to play.
